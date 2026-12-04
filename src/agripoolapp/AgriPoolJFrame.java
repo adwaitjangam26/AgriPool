@@ -76,6 +76,7 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
         tblListings.setDefaultEditor(Object.class, null);
         setupCheckoutPanel();
         loadListingsIntoTable();
+        startListingsAutoRefresh();
         // =========================================================================
         // [END] CUSTOM FUNCTIONAL CODE: INITIALIZE DROPDOWNS FROM SUPABASE
         // =========================================================================
@@ -663,6 +664,7 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
                     txtFarmerName.setText("");
                     txtPrice.setText("");
                     txtQuantity.setText("");
+                    loadListingsIntoTable();
                     javax.swing.JOptionPane.showMessageDialog(AgriPoolJFrame.this,
                             "Listing posted to market!",
                             "Success", javax.swing.JOptionPane.INFORMATION_MESSAGE);
@@ -889,7 +891,20 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
         }.execute();
     }
     // =========================================================================
-    // [END] CUSTOM FUNCTIONAL CODE: BOOKING AND POOL CHECKOUT PANEL & LOGIC
+    // [START] CUSTOM FUNCTIONAL CODE: AUTO-REFRESH LISTINGS EVERY 3 SECONDS
+    // =========================================================================
+    private void startListingsAutoRefresh() {
+        javax.swing.Timer refreshTimer = new javax.swing.Timer(3000, new java.awt.event.ActionListener() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                loadListingsIntoTable();
+            }
+        });
+        refreshTimer.setRepeats(true);
+        refreshTimer.start();
+    }
+    // =========================================================================
+    // [END] CUSTOM FUNCTIONAL CODE: AUTO-REFRESH LISTINGS EVERY 3 SECONDS
     // =========================================================================
 
     // =========================================================================
