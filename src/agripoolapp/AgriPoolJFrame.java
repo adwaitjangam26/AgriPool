@@ -48,6 +48,13 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
 
         cmbType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Loading..." }));
         cmbItemName.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Loading..." }));
+        cmbFilterType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All" }));
+        cmbFilterItemName.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All" }));
+        cmbFilterType.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                updateFilterItemNamesForCategory((String) cmbFilterType.getSelectedItem());
+            }
+        });
         cmbItemName.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 String selectedItem = (String) cmbItemName.getSelectedItem();
@@ -60,7 +67,15 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
                 postListingToSupabase();
             }
         });
+        btnSearch.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                loadListingsIntoTable();
+            }
+        });
         loadItemsFromSupabase();
+        tblListings.setDefaultEditor(Object.class, null);
+        setupCheckoutPanel();
+        loadListingsIntoTable();
         // =========================================================================
         // [END] CUSTOM FUNCTIONAL CODE: INITIALIZE DROPDOWNS FROM SUPABASE
         // =========================================================================
@@ -129,6 +144,12 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
                         String[] categories = categoryItemsMap.keySet().toArray(new String[0]);
                         cmbType.setModel(new javax.swing.DefaultComboBoxModel<>(categories));
                         updateItemNamesForCategory((String) cmbType.getSelectedItem());
+
+                        java.util.List<String> filterTypes = new java.util.ArrayList<>();
+                        filterTypes.add("All");
+                        filterTypes.addAll(categoryItemsMap.keySet());
+                        cmbFilterType.setModel(new javax.swing.DefaultComboBoxModel<>(filterTypes.toArray(new String[0])));
+                        updateFilterItemNamesForCategory((String) cmbFilterType.getSelectedItem());
                     }
                 } catch (Exception ex) {
                     javax.swing.JOptionPane.showMessageDialog(AgriPoolJFrame.this,
@@ -172,13 +193,16 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
         scrListings = new javax.swing.JScrollPane();
         tblListings = new javax.swing.JTable();
         pnlBookingCheckout = new javax.swing.JPanel();
-        scrReceiptPreview = new javax.swing.JScrollPane();
-        txtReceiptPreview = new javax.swing.JTextArea();
-        lblQtyDays = new javax.swing.JLabel();
-        txtBuyerName = new javax.swing.JTextField();
-        lblBuyerName = new javax.swing.JLabel();
-        lblReceiptPreview = new javax.swing.JLabel();
-        txtQtyDays = new javax.swing.JTextField();
+        txtCheckoutListerName = new javax.swing.JTextField();
+        txtCheckoutItemType = new javax.swing.JTextField();
+        txtCheckoutItemName = new javax.swing.JTextField();
+        txtCheckoutPrice = new javax.swing.JTextField();
+        txtCheckoutAvailableQty = new javax.swing.JTextField();
+        lblCheckoutListerName = new javax.swing.JLabel();
+        lblCheckoutItemType = new javax.swing.JLabel();
+        lblCheckoutItemName = new javax.swing.JLabel();
+        lblCheckoutPrice = new javax.swing.JLabel();
+        lblCheckoutAvailableQty = new javax.swing.JLabel();
         btnBookPool = new javax.swing.JButton();
         btnClear = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
@@ -350,43 +374,45 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
         pnlBookingCheckout.setBackground(new java.awt.Color(255, 255, 255));
         pnlBookingCheckout.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Booking And Pool Checkout", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14), new java.awt.Color(46, 125, 50))); // NOI18N
 
-        txtReceiptPreview.setEditable(false);
-        txtReceiptPreview.setBackground(new java.awt.Color(252, 252, 248));
-        txtReceiptPreview.setColumns(20);
-        txtReceiptPreview.setFont(new java.awt.Font("Consolas", 0, 12)); // NOI18N
-        txtReceiptPreview.setRows(5);
-        scrReceiptPreview.setViewportView(txtReceiptPreview);
+        lblCheckoutListerName.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblCheckoutListerName.setForeground(new java.awt.Color(38, 50, 56));
+        lblCheckoutListerName.setText("Lister Name");
 
-        lblQtyDays.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        lblQtyDays.setForeground(new java.awt.Color(38, 50, 56));
-        lblQtyDays.setText("Qty / Days:");
+        txtCheckoutListerName.setEditable(false);
+        txtCheckoutListerName.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
 
-        txtBuyerName.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        txtBuyerName.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtBuyerNameActionPerformed(evt);
-            }
-        });
+        lblCheckoutItemType.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblCheckoutItemType.setForeground(new java.awt.Color(38, 50, 56));
+        lblCheckoutItemType.setText("Item Type");
 
-        lblBuyerName.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        lblBuyerName.setForeground(new java.awt.Color(38, 50, 56));
-        lblBuyerName.setText("Buyer Name:");
+        txtCheckoutItemType.setEditable(false);
+        txtCheckoutItemType.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
 
-        lblReceiptPreview.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        lblReceiptPreview.setForeground(new java.awt.Color(38, 50, 56));
-        lblReceiptPreview.setText("Receipt Preview:");
+        lblCheckoutItemName.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblCheckoutItemName.setForeground(new java.awt.Color(38, 50, 56));
+        lblCheckoutItemName.setText("Item Name");
 
-        txtQtyDays.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        txtQtyDays.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtQtyDaysActionPerformed(evt);
-            }
-        });
+        txtCheckoutItemName.setEditable(false);
+        txtCheckoutItemName.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+
+        lblCheckoutPrice.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblCheckoutPrice.setForeground(new java.awt.Color(38, 50, 56));
+        lblCheckoutPrice.setText("Price");
+
+        txtCheckoutPrice.setEditable(false);
+        txtCheckoutPrice.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+
+        lblCheckoutAvailableQty.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblCheckoutAvailableQty.setForeground(new java.awt.Color(38, 50, 56));
+        lblCheckoutAvailableQty.setText("Available Quantity");
+
+        txtCheckoutAvailableQty.setEditable(false);
+        txtCheckoutAvailableQty.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
 
         btnBookPool.setBackground(new java.awt.Color(46, 125, 50));
         btnBookPool.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnBookPool.setForeground(new java.awt.Color(255, 255, 255));
-        btnBookPool.setText("Book / Pool");
+        btnBookPool.setText("Book");
 
         btnClear.setBackground(new java.awt.Color(235, 240, 235));
         btnClear.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -405,14 +431,18 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
             .addGroup(pnlBookingCheckoutLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(pnlBookingCheckoutLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblQtyDays)
-                    .addComponent(lblBuyerName)
-                    .addComponent(lblReceiptPreview))
+                    .addComponent(lblCheckoutListerName)
+                    .addComponent(lblCheckoutItemType)
+                    .addComponent(lblCheckoutItemName)
+                    .addComponent(lblCheckoutPrice)
+                    .addComponent(lblCheckoutAvailableQty))
                 .addGap(28, 28, 28)
-                .addGroup(pnlBookingCheckoutLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(txtBuyerName, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtQtyDays, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(scrReceiptPreview, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(pnlBookingCheckoutLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(txtCheckoutListerName, javax.swing.GroupLayout.DEFAULT_SIZE, 120, Short.MAX_VALUE)
+                    .addComponent(txtCheckoutItemType, javax.swing.GroupLayout.DEFAULT_SIZE, 120, Short.MAX_VALUE)
+                    .addComponent(txtCheckoutItemName, javax.swing.GroupLayout.DEFAULT_SIZE, 120, Short.MAX_VALUE)
+                    .addComponent(txtCheckoutPrice, javax.swing.GroupLayout.DEFAULT_SIZE, 120, Short.MAX_VALUE)
+                    .addComponent(txtCheckoutAvailableQty, javax.swing.GroupLayout.DEFAULT_SIZE, 120, Short.MAX_VALUE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(pnlBookingCheckoutLayout.createSequentialGroup()
                 .addGap(22, 22, 22)
@@ -426,17 +456,25 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
             .addGroup(pnlBookingCheckoutLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(pnlBookingCheckoutLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblBuyerName)
-                    .addComponent(txtBuyerName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lblCheckoutListerName)
+                    .addComponent(txtCheckoutListerName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnlBookingCheckoutLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtQtyDays, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblQtyDays))
-                .addGap(18, 18, 18)
-                .addGroup(pnlBookingCheckoutLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblReceiptPreview)
-                    .addComponent(scrReceiptPreview, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 50, Short.MAX_VALUE)
+                    .addComponent(lblCheckoutItemType)
+                    .addComponent(txtCheckoutItemType, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(pnlBookingCheckoutLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblCheckoutItemName)
+                    .addComponent(txtCheckoutItemName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(pnlBookingCheckoutLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblCheckoutPrice)
+                    .addComponent(txtCheckoutPrice, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(pnlBookingCheckoutLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblCheckoutAvailableQty)
+                    .addComponent(txtCheckoutAvailableQty, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 40, Short.MAX_VALUE)
                 .addGroup(pnlBookingCheckoutLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnBookPool)
                     .addComponent(btnClear))
@@ -447,7 +485,7 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
 
         jLabel2.setText("Item Name:");
 
-        cmbFilterItemName.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmbFilterItemName.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All" }));
 
         btnSearch.setBackground(new java.awt.Color(46, 125, 50));
         btnSearch.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -642,6 +680,216 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
     }
     // =========================================================================
     // [END] CUSTOM FUNCTIONAL CODE: POST LISTING TO SUPABASE
+    // =========================================================================
+
+    // =========================================================================
+    // [START] CUSTOM FUNCTIONAL CODE: MARKETPLACE & POOL FILTERS & TABLE
+    // =========================================================================
+    private void updateFilterItemNamesForCategory(String category) {
+        java.util.List<String> items = new java.util.ArrayList<>();
+        items.add("All");
+        if (category == null || "All".equals(category)) {
+            for (java.util.List<String> catItems : categoryItemsMap.values()) {
+                items.addAll(catItems);
+            }
+        } else {
+            java.util.List<String> catItems = categoryItemsMap.get(category);
+            if (catItems != null) {
+                items.addAll(catItems);
+            }
+        }
+        cmbFilterItemName.setModel(new javax.swing.DefaultComboBoxModel<>(items.toArray(new String[0])));
+    }
+
+    private void loadListingsIntoTable() {
+        final String selectedType = (String) cmbFilterType.getSelectedItem();
+        final String selectedItem = (String) cmbFilterItemName.getSelectedItem();
+
+        new javax.swing.SwingWorker<java.util.List<Object[]>, Void>() {
+            @Override
+            protected java.util.List<Object[]> doInBackground() throws Exception {
+                StringBuilder queryUrl = new StringBuilder(SUPABASE_URL
+                        + "/rest/v1/listings?select=listingID,itemType,item,listerName,price,quantity&status=ilike.available");
+                if (selectedType != null && !"All".equals(selectedType)) {
+                    queryUrl.append("&itemType=eq.")
+                            .append(java.net.URLEncoder.encode(selectedType, "UTF-8"));
+                }
+                if (selectedItem != null && !"All".equals(selectedItem)) {
+                    queryUrl.append("&item=eq.")
+                            .append(java.net.URLEncoder.encode(selectedItem, "UTF-8"));
+                }
+                queryUrl.append("&order=listingID.asc");
+
+                java.net.URL url = new java.net.URL(queryUrl.toString());
+                java.net.HttpURLConnection conn = (java.net.HttpURLConnection) url.openConnection();
+                conn.setRequestMethod("GET");
+                conn.setRequestProperty("apikey", SUPABASE_ANON_KEY);
+                conn.setRequestProperty("Authorization", "Bearer " + SUPABASE_ANON_KEY);
+                conn.setRequestProperty("Accept", "application/json");
+
+                int status = conn.getResponseCode();
+                if (status != 200) {
+                    throw new RuntimeException("Supabase HTTP error: " + status);
+                }
+
+                StringBuilder sb = new StringBuilder();
+                try (java.io.BufferedReader reader = new java.io.BufferedReader(
+                        new java.io.InputStreamReader(conn.getInputStream(), java.nio.charset.StandardCharsets.UTF_8))) {
+                    String line;
+                    while ((line = reader.readLine()) != null) {
+                        sb.append(line);
+                    }
+                }
+
+                java.util.List<Object[]> rows = new java.util.ArrayList<>();
+                java.util.List<String> ids = new java.util.ArrayList<>();
+                java.util.regex.Pattern pattern = java.util.regex.Pattern.compile(
+                        "\\{[^}]*\"listingID\"\\s*:\\s*(\\d+)[^}]*\"itemType\"\\s*:\\s*\"([^\"]+)\"[^}]*\"item\"\\s*:\\s*\"([^\"]+)\"[^}]*\"listerName\"\\s*:\\s*\"([^\"]+)\"[^}]*\"price\"\\s*:\\s*([0-9.]+)[^}]*\"quantity\"\\s*:\\s*([0-9.]+)[^}]*\\}");
+                java.util.regex.Matcher matcher = pattern.matcher(sb.toString());
+                int serialNo = 1;
+                while (matcher.find()) {
+                    ids.add(matcher.group(1));
+                    rows.add(new Object[] {
+                        serialNo++,
+                        matcher.group(2),
+                        matcher.group(3),
+                        matcher.group(4),
+                        matcher.group(5),
+                        matcher.group(6)
+                    });
+                }
+                loadedListingIds.clear();
+                loadedListingIds.addAll(ids);
+                return rows;
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) tblListings.getModel();
+                    model.setRowCount(0);
+                    for (Object[] row : get()) {
+                        model.addRow(row);
+                    }
+                } catch (Exception ex) {
+                    javax.swing.JOptionPane.showMessageDialog(AgriPoolJFrame.this,
+                            "Failed to load listings: " + ex.getMessage(),
+                            "Database Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        }.execute();
+    }
+    // =========================================================================
+    // [END] CUSTOM FUNCTIONAL CODE: MARKETPLACE & POOL FILTERS & TABLE
+    // =========================================================================
+
+    // =========================================================================
+    // [START] CUSTOM FUNCTIONAL CODE: BOOKING AND POOL CHECKOUT PANEL & LOGIC
+    // =========================================================================
+    private final java.util.List<String> loadedListingIds = new java.util.ArrayList<>();
+    private String selectedListingId = null;
+    private javax.swing.JLabel lblCheckoutAvailableQty;
+    private javax.swing.JLabel lblCheckoutItemName;
+    private javax.swing.JLabel lblCheckoutItemType;
+    private javax.swing.JLabel lblCheckoutListerName;
+    private javax.swing.JLabel lblCheckoutPrice;
+    private javax.swing.JTextField txtCheckoutAvailableQty;
+    private javax.swing.JTextField txtCheckoutItemName;
+    private javax.swing.JTextField txtCheckoutItemType;
+    private javax.swing.JTextField txtCheckoutListerName;
+    private javax.swing.JTextField txtCheckoutPrice;
+
+    private void setupCheckoutPanel() {
+        btnBookPool.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                bookSelectedListing();
+            }
+        });
+        btnClear.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                clearCheckoutFields();
+            }
+        });
+
+        tblListings.getSelectionModel().addListSelectionListener(new javax.swing.event.ListSelectionListener() {
+            @Override
+            public void valueChanged(javax.swing.event.ListSelectionEvent e) {
+                if (!e.getValueIsAdjusting()) {
+                    int row = tblListings.getSelectedRow();
+                    if (row >= 0 && row < loadedListingIds.size()) {
+                        selectedListingId = loadedListingIds.get(row);
+                        txtCheckoutItemType.setText(String.valueOf(tblListings.getValueAt(row, 1)));
+                        txtCheckoutItemName.setText(String.valueOf(tblListings.getValueAt(row, 2)));
+                        txtCheckoutListerName.setText(String.valueOf(tblListings.getValueAt(row, 3)));
+                        txtCheckoutPrice.setText(String.valueOf(tblListings.getValueAt(row, 4)));
+                        txtCheckoutAvailableQty.setText(String.valueOf(tblListings.getValueAt(row, 5)));
+                    }
+                }
+            }
+        });
+    }
+
+    private void clearCheckoutFields() {
+        selectedListingId = null;
+        txtCheckoutListerName.setText("");
+        txtCheckoutItemType.setText("");
+        txtCheckoutItemName.setText("");
+        txtCheckoutPrice.setText("");
+        txtCheckoutAvailableQty.setText("");
+        tblListings.clearSelection();
+    }
+
+    private void bookSelectedListing() {
+        if (selectedListingId == null || selectedListingId.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Please select a listing from the table first.",
+                    "No Selection", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        final String idToBook = selectedListingId;
+        btnBookPool.setEnabled(false);
+        new javax.swing.SwingWorker<Void, Void>() {
+            @Override
+            protected Void doInBackground() throws Exception {
+                java.net.http.HttpClient client = java.net.http.HttpClient.newHttpClient();
+                java.net.http.HttpRequest request = java.net.http.HttpRequest.newBuilder()
+                        .uri(java.net.URI.create(SUPABASE_URL + "/rest/v1/listings?listingID=eq." + idToBook))
+                        .header("apikey", SUPABASE_ANON_KEY)
+                        .header("Authorization", "Bearer " + SUPABASE_ANON_KEY)
+                        .header("Content-Type", "application/json")
+                        .header("Prefer", "return=minimal")
+                        .method("PATCH", java.net.http.HttpRequest.BodyPublishers.ofString("{\"status\":\"Rented\"}"))
+                        .build();
+
+                java.net.http.HttpResponse<String> response = client.send(
+                        request, java.net.http.HttpResponse.BodyHandlers.ofString());
+                if (response.statusCode() < 200 || response.statusCode() >= 300) {
+                    throw new RuntimeException("Supabase HTTP error: " + response.statusCode());
+                }
+                return null;
+            }
+
+            @Override
+            protected void done() {
+                btnBookPool.setEnabled(true);
+                try {
+                    get();
+                    clearCheckoutFields();
+                    loadListingsIntoTable();
+                    javax.swing.JOptionPane.showMessageDialog(AgriPoolJFrame.this,
+                            "Listing booked successfully!",
+                            "Booked", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+                } catch (Exception ex) {
+                    javax.swing.JOptionPane.showMessageDialog(AgriPoolJFrame.this,
+                            "Failed to book listing: " + ex.getMessage(),
+                            "Database Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        }.execute();
+    }
+    // =========================================================================
+    // [END] CUSTOM FUNCTIONAL CODE: BOOKING AND POOL CHECKOUT PANEL & LOGIC
     // =========================================================================
 
     // =========================================================================
