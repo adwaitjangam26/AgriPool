@@ -43,13 +43,13 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jTabbedPane1 = new javax.swing.JTabbedPane();
-        jPanel1 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
+        tabMain = new javax.swing.JTabbedPane();
+        pnlPostListing = new javax.swing.JPanel();
+        lblType = new javax.swing.JLabel();
+        lblFarmerName = new javax.swing.JLabel();
+        lblItemName = new javax.swing.JLabel();
+        lblPrice = new javax.swing.JLabel();
+        lblQuantity = new javax.swing.JLabel();
         cmbType = new javax.swing.JComboBox<>();
         txtFarmerName = new javax.swing.JTextField();
         txtItemName = new javax.swing.JTextField();
@@ -58,57 +58,57 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
         btnPostToMarket = new javax.swing.JButton();
         lblHeroImage = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
-        jPanel2 = new javax.swing.JPanel();
-        jLabel6 = new javax.swing.JLabel();
+        pnlMarketplace = new javax.swing.JPanel();
+        lblFilterCategory = new javax.swing.JLabel();
         cmbFilterCategory = new javax.swing.JComboBox<>();
-        jScrollPane1 = new javax.swing.JScrollPane();
+        scrListings = new javax.swing.JScrollPane();
         tblListings = new javax.swing.JTable();
-        jPanel3 = new javax.swing.JPanel();
-        jScrollPane2 = new javax.swing.JScrollPane();
+        pnlBookingCheckout = new javax.swing.JPanel();
+        scrReceiptPreview = new javax.swing.JScrollPane();
         txtReceiptPreview = new javax.swing.JTextArea();
-        jLabel8 = new javax.swing.JLabel();
+        lblQtyDays = new javax.swing.JLabel();
         txtBuyerName = new javax.swing.JTextField();
-        jLabel7 = new javax.swing.JLabel();
-        jLabel9 = new javax.swing.JLabel();
+        lblBuyerName = new javax.swing.JLabel();
+        lblReceiptPreview = new javax.swing.JLabel();
         txtQtyDays = new javax.swing.JTextField();
         btnBookPool = new javax.swing.JButton();
         btnClear = new javax.swing.JButton();
         prgpoolCapacity = new javax.swing.JProgressBar();
-        jLabel10 = new javax.swing.JLabel();
+        lblPoolCapacity = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jTabbedPane1.setBackground(new java.awt.Color(245, 248, 244));
-        jTabbedPane1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "List Surplus Inputs or Shared Machinery", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 16), new java.awt.Color(27, 94, 32))); // NOI18N
-        jTabbedPane1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        tabMain.setBackground(new java.awt.Color(245, 248, 244));
+        tabMain.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "List Surplus Inputs or Shared Machinery", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 16), new java.awt.Color(27, 94, 32))); // NOI18N
+        tabMain.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
-        jPanel1.setBackground(new java.awt.Color(245, 248, 244));
-        jPanel1.setForeground(new java.awt.Color(38, 50, 56));
+        pnlPostListing.setBackground(new java.awt.Color(245, 248, 244));
+        pnlPostListing.setForeground(new java.awt.Color(38, 50, 56));
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(38, 50, 56));
-        jLabel1.setText("Type:");
-        jLabel1.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(165, 214, 167)), javax.swing.BorderFactory.createEmptyBorder(6, 10, 6, 10)), javax.swing.BorderFactory.createCompoundBorder()));
+        lblType.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblType.setForeground(new java.awt.Color(38, 50, 56));
+        lblType.setText("Type:");
+        lblType.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(165, 214, 167)), javax.swing.BorderFactory.createEmptyBorder(6, 10, 6, 10)), javax.swing.BorderFactory.createCompoundBorder()));
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(38, 50, 56));
-        jLabel2.setText("Farmer Name:");
-        jLabel2.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(165, 214, 167)), javax.swing.BorderFactory.createEmptyBorder(6, 10, 6, 10)), javax.swing.BorderFactory.createCompoundBorder()));
+        lblFarmerName.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblFarmerName.setForeground(new java.awt.Color(38, 50, 56));
+        lblFarmerName.setText("Farmer Name:");
+        lblFarmerName.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(165, 214, 167)), javax.swing.BorderFactory.createEmptyBorder(6, 10, 6, 10)), javax.swing.BorderFactory.createCompoundBorder()));
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(38, 50, 56));
-        jLabel3.setText("Item Name:");
-        jLabel3.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(165, 214, 167)), javax.swing.BorderFactory.createEmptyBorder(6, 10, 6, 10)), javax.swing.BorderFactory.createCompoundBorder()));
+        lblItemName.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblItemName.setForeground(new java.awt.Color(38, 50, 56));
+        lblItemName.setText("Item Name:");
+        lblItemName.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(165, 214, 167)), javax.swing.BorderFactory.createEmptyBorder(6, 10, 6, 10)), javax.swing.BorderFactory.createCompoundBorder()));
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(38, 50, 56));
-        jLabel4.setText("Price:");
-        jLabel4.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(165, 214, 167)), javax.swing.BorderFactory.createEmptyBorder(6, 10, 6, 10)), javax.swing.BorderFactory.createCompoundBorder()));
+        lblPrice.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblPrice.setForeground(new java.awt.Color(38, 50, 56));
+        lblPrice.setText("Price:");
+        lblPrice.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(165, 214, 167)), javax.swing.BorderFactory.createEmptyBorder(6, 10, 6, 10)), javax.swing.BorderFactory.createCompoundBorder()));
 
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(38, 50, 56));
-        jLabel5.setText("Quantity:");
-        jLabel5.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(165, 214, 167)), javax.swing.BorderFactory.createEmptyBorder(6, 10, 6, 10)), javax.swing.BorderFactory.createCompoundBorder()));
+        lblQuantity.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblQuantity.setForeground(new java.awt.Color(38, 50, 56));
+        lblQuantity.setText("Quantity:");
+        lblQuantity.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(165, 214, 167)), javax.swing.BorderFactory.createEmptyBorder(6, 10, 6, 10)), javax.swing.BorderFactory.createCompoundBorder()));
 
         cmbType.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         cmbType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seed", "Fertilizer", "Equipment" }));
@@ -139,8 +139,8 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
         lblHeroImage.setMaximumSize(new java.awt.Dimension(300, 300));
         lblHeroImage.setMinimumSize(new java.awt.Dimension(300, 300));
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(pnlPostListing);
+        pnlPostListing.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
@@ -152,18 +152,18 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                 .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                                        .addComponent(jLabel2)
+                                        .addComponent(lblFarmerName)
                                         .addGap(43, 43, 43))
                                     .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(jLabel3)
+                                        .addComponent(lblItemName)
                                         .addGap(55, 55, 55)))
                                 .addGroup(jPanel1Layout.createSequentialGroup()
-                                    .addComponent(jLabel4)
+                                    .addComponent(lblPrice)
                                     .addGap(84, 84, 84)))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel5)
-                                    .addComponent(jLabel1))
+                                    .addComponent(lblQuantity)
+                                    .addComponent(lblType))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(txtQuantity)
@@ -184,23 +184,23 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
                     .addComponent(lblHeroImage, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel1)
+                            .addComponent(lblType)
                             .addComponent(cmbType, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(24, 24, 24)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel2)
+                            .addComponent(lblFarmerName)
                             .addComponent(txtFarmerName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel3)
+                            .addComponent(lblItemName)
                             .addComponent(txtItemName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel4)
+                            .addComponent(lblPrice)
                             .addComponent(txtPrice, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel5)
+                            .addComponent(lblQuantity)
                             .addComponent(txtQuantity, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(49, 49, 49)
                         .addComponent(btnPostToMarket)))
@@ -209,13 +209,13 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
                 .addContainerGap(25, Short.MAX_VALUE))
         );
 
-        jTabbedPane1.addTab("Post Listing", jPanel1);
+        tabMain.addTab("Post Listing", pnlPostListing);
 
-        jPanel2.setBackground(new java.awt.Color(245, 248, 244));
+        pnlMarketplace.setBackground(new java.awt.Color(245, 248, 244));
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(38, 50, 56));
-        jLabel6.setText("Filter Category:");
+        lblFilterCategory.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblFilterCategory.setForeground(new java.awt.Color(38, 50, 56));
+        lblFilterCategory.setText("Filter Category:");
 
         cmbFilterCategory.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         cmbFilterCategory.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Seed", "Fertilizer", "Equipment" }));
@@ -237,21 +237,21 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
         ));
         tblListings.setRowHeight(28);
         tblListings.setSelectionBackground(new java.awt.Color(200, 230, 201));
-        jScrollPane1.setViewportView(tblListings);
+        scrListings.setViewportView(tblListings);
 
-        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Booking And Pool Checkout", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14), new java.awt.Color(46, 125, 50))); // NOI18N
+        pnlBookingCheckout.setBackground(new java.awt.Color(255, 255, 255));
+        pnlBookingCheckout.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Booking And Pool Checkout", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14), new java.awt.Color(46, 125, 50))); // NOI18N
 
         txtReceiptPreview.setEditable(false);
         txtReceiptPreview.setBackground(new java.awt.Color(252, 252, 248));
         txtReceiptPreview.setColumns(20);
         txtReceiptPreview.setFont(new java.awt.Font("Consolas", 0, 12)); // NOI18N
         txtReceiptPreview.setRows(5);
-        jScrollPane2.setViewportView(txtReceiptPreview);
+        scrReceiptPreview.setViewportView(txtReceiptPreview);
 
-        jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        jLabel8.setForeground(new java.awt.Color(38, 50, 56));
-        jLabel8.setText("Qty / Days:");
+        lblQtyDays.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblQtyDays.setForeground(new java.awt.Color(38, 50, 56));
+        lblQtyDays.setText("Qty / Days:");
 
         txtBuyerName.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         txtBuyerName.addActionListener(new java.awt.event.ActionListener() {
@@ -260,13 +260,13 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
             }
         });
 
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(38, 50, 56));
-        jLabel7.setText("Buyer Name:");
+        lblBuyerName.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblBuyerName.setForeground(new java.awt.Color(38, 50, 56));
+        lblBuyerName.setText("Buyer Name:");
 
-        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        jLabel9.setForeground(new java.awt.Color(38, 50, 56));
-        jLabel9.setText("Receipt Preview:");
+        lblReceiptPreview.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblReceiptPreview.setForeground(new java.awt.Color(38, 50, 56));
+        lblReceiptPreview.setText("Receipt Preview:");
 
         txtQtyDays.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         txtQtyDays.addActionListener(new java.awt.event.ActionListener() {
@@ -290,21 +290,21 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
             }
         });
 
-        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
-        jPanel3.setLayout(jPanel3Layout);
+        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(pnlBookingCheckout);
+        pnlBookingCheckout.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel8)
-                    .addComponent(jLabel7)
-                    .addComponent(jLabel9))
+                    .addComponent(lblQtyDays)
+                    .addComponent(lblBuyerName)
+                    .addComponent(lblReceiptPreview))
                 .addGap(28, 28, 28)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(txtBuyerName, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtQtyDays, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(scrReceiptPreview, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGap(22, 22, 22)
@@ -318,16 +318,16 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel7)
+                    .addComponent(lblBuyerName)
                     .addComponent(txtBuyerName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtQtyDays, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel8))
+                    .addComponent(lblQtyDays))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel9)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lblReceiptPreview)
+                    .addComponent(scrReceiptPreview, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 50, Short.MAX_VALUE)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnBookPool)
@@ -340,26 +340,26 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
         prgpoolCapacity.setValue(68);
         prgpoolCapacity.setStringPainted(true);
 
-        jLabel10.setText("Pool Capacity");
+        lblPoolCapacity.setText("Pool Capacity");
 
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(pnlMarketplace);
+        pnlMarketplace.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(jLabel6)
+                        .addComponent(lblFilterCategory)
                         .addGap(43, 43, 43)
                         .addComponent(cmbFilterCategory, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 561, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(scrListings, javax.swing.GroupLayout.PREFERRED_SIZE, 561, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel2Layout.createSequentialGroup()
                                 .addGap(30, 30, 30)
-                                .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addComponent(pnlBookingCheckout, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                             .addGroup(jPanel2Layout.createSequentialGroup()
                                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(jPanel2Layout.createSequentialGroup()
@@ -367,7 +367,7 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
                                         .addComponent(prgpoolCapacity, javax.swing.GroupLayout.PREFERRED_SIZE, 266, javax.swing.GroupLayout.PREFERRED_SIZE))
                                     .addGroup(jPanel2Layout.createSequentialGroup()
                                         .addGap(145, 145, 145)
-                                        .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                        .addComponent(lblPoolCapacity, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE)))
                                 .addGap(0, 0, Short.MAX_VALUE)))))
                 .addGap(39, 39, 39))
         );
@@ -376,35 +376,35 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(20, 20, 20)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel6)
+                    .addComponent(lblFilterCategory)
                     .addComponent(cmbFilterCategory, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(pnlBookingCheckout, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(prgpoolCapacity, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jLabel10))
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 395, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(lblPoolCapacity))
+                    .addComponent(scrListings, javax.swing.GroupLayout.PREFERRED_SIZE, 395, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(0, 36, Short.MAX_VALUE))
         );
 
-        jTabbedPane1.addTab("Marketplace & Pool", jPanel2);
+        tabMain.addTab("Marketplace & Pool", pnlMarketplace);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(tabMain, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 20, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 545, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(tabMain, javax.swing.GroupLayout.PREFERRED_SIZE, 545, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(19, Short.MAX_VALUE))
         );
 
@@ -472,23 +472,23 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
     private javax.swing.JButton btnPostToMarket;
     private javax.swing.JComboBox<String> cmbFilterCategory;
     private javax.swing.JComboBox<String> cmbType;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel lblType;
+    private javax.swing.JLabel lblPoolCapacity;
     private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JTabbedPane jTabbedPane1;
+    private javax.swing.JLabel lblFarmerName;
+    private javax.swing.JLabel lblItemName;
+    private javax.swing.JLabel lblPrice;
+    private javax.swing.JLabel lblQuantity;
+    private javax.swing.JLabel lblFilterCategory;
+    private javax.swing.JLabel lblBuyerName;
+    private javax.swing.JLabel lblQtyDays;
+    private javax.swing.JLabel lblReceiptPreview;
+    private javax.swing.JPanel pnlPostListing;
+    private javax.swing.JPanel pnlMarketplace;
+    private javax.swing.JPanel pnlBookingCheckout;
+    private javax.swing.JScrollPane scrListings;
+    private javax.swing.JScrollPane scrReceiptPreview;
+    private javax.swing.JTabbedPane tabMain;
     private javax.swing.JLabel lblHeroImage;
     private javax.swing.JProgressBar prgpoolCapacity;
     private javax.swing.JTable tblListings;
