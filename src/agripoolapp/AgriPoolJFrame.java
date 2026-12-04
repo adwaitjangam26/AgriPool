@@ -891,6 +891,10 @@ public class AgriPoolJFrame extends javax.swing.JFrame {
         }.execute();
     }
     // =========================================================================
+    // [END] CUSTOM FUNCTIONAL CODE: BOOKING AND POOL CHECKOUT PANEL & LOGIC
+    // =========================================================================
+
+    // =========================================================================
     // [START] CUSTOM FUNCTIONAL CODE: AUTO-REFRESH LISTINGS EVERY 3 SECONDS
     // =========================================================================
     private void startListingsAutoRefresh() {
